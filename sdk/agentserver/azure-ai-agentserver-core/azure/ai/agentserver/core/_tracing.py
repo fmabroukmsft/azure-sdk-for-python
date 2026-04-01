@@ -177,6 +177,8 @@ class TracingHelper:
         :return: The extracted OTel context, or None.
         :rtype: Any
         """
+        print(f"Received: {carrier} as headers")
+        print(f"Received: {carrier.get("traceparent", None)} as traceparent")
         if not carrier or self._propagator is None:
             return None
 
