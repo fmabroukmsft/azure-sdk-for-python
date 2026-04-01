@@ -182,14 +182,7 @@ class TracingHelper:
 
         ctx = self._propagator.extract(carrier=carrier)
 
-        if not baggage_header:
-            return ctx
-
-        leaf_span_id = _parse_baggage_key(baggage_header, _LEAF_CUSTOMER_SPAN_ID)
-        if not leaf_span_id:
-            return ctx
-
-        return _override_parent_span_id(ctx, leaf_span_id)
+        return ctx
 
     @staticmethod
     def _setup_azure_monitor(connection_string: str, resource: Any, trace_provider: Any) -> None:
